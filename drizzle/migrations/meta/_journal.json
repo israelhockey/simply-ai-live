@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1789490664936,
+      "tag": "0000_create_walkthrough_inquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1789493185921,
+      "tag": "0001_add_contact_name_to_outreach_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1789493522853,
+      "tag": "0002_add_lead_group_to_outreach_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1789495968451,
+      "tag": "0003_create_demo_clicks",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793632689524,
+      "tag": "0004_website_plan_amount_default",
+      "breakpoints": true
+    }
+  ]
+}

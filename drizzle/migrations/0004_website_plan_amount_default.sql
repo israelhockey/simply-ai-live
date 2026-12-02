@@ -1,0 +1,2 @@
+ALTER TABLE public.web_design_orders ALTER COLUMN amount_cents SET DEFAULT 79000;
+COMMENT ON COLUMN public.web_design_orders.amount_cents IS 'Total website agreement value in cents, not amount charged at application. First monthly payment is due at launch.';

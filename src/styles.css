@@ -1,0 +1,355 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Simply AI Live design system.
+ * Warm off-white surfaces, deep navy text, confident blue actions,
+ * soft mint secondary, warm coral highlights. Built for everyday beginners:
+ * large type, strong contrast, generous spacing.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-display: var(--display-font);
+  --font-sans: var(--body-font);
+
+  --color-joy-pink: var(--joy-pink);
+  --color-joy-blue: var(--joy-blue);
+  --color-joy-yellow: var(--joy-yellow);
+  --color-joy-teal: var(--joy-teal);
+  --color-joy-ink: var(--joy-ink);
+
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-soft: 0 1px 2px oklch(0.25 0.04 255 / 0.06), 0 8px 24px oklch(0.25 0.04 255 / 0.07);
+  --shadow-lift: 0 2px 4px oklch(0.25 0.04 255 / 0.08), 0 16px 40px oklch(0.25 0.04 255 / 0.1);
+}
+
+:root {
+  --display-font: "Bebas Neue", Impact, sans-serif;
+  --body-font: "Barlow", system-ui, sans-serif;
+  --joy-pink: #f2606b;
+  --joy-blue: #4c6fff;
+  --joy-yellow: #ffc145;
+  --joy-teal: #2bc0a6;
+  --joy-ink: #26262c;
+  --radius: 1.25rem;
+  --background: #fffbf2;
+
+  --foreground: #26262c;
+  --surface: #fff5e4;
+  --surface-foreground: #26262c;
+  --card: #ffffff;
+  --card-foreground: #26262c;
+  --popover: #ffffff;
+  --popover-foreground: #26262c;
+  --primary: #4c6fff;
+  --primary-foreground: #ffffff;
+  --secondary: #ffeecd;
+  --secondary-foreground: #4a3712;
+  --muted: #f7efe1;
+  --muted-foreground: #5f5b57;
+  --accent: #d8f7f0;
+  --accent-foreground: #10564a;
+  --highlight: #f2606b;
+  --highlight-foreground: #ffffff;
+  --destructive: #e23b3b;
+  --destructive-foreground: #ffffff;
+  --success: #2bc0a6;
+  --success-foreground: #08312a;
+  --border: #efe2cc;
+  --input: #ded0b8;
+  --ring: #4c6fff;
+  --chart-1: #4c6fff;
+  --chart-2: #2bc0a6;
+  --chart-3: #ffc145;
+  --chart-4: #ff5d8f;
+  --chart-5: #7a5cff;
+  --sidebar: #fff5e4;
+  --sidebar-foreground: #26262c;
+  --sidebar-primary: #4c6fff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d8f7f0;
+  --sidebar-accent-foreground: #10564a;
+  --sidebar-border: #efe2cc;
+  --sidebar-ring: #4c6fff;
+}
+
+/*
+ * Variant B ("Simply AI Live bold") — used for A/B promotion tests.
+ * Applied by adding .theme-b to <html>; every page inherits it.
+ * Crisp white surfaces, deep navy, electric blue actions, lime highlight.
+ */
+.theme-b {
+  --display-font: "Poppins", system-ui, sans-serif;
+  --body-font: "Poppins", system-ui, sans-serif;
+  --joy-pink: #1b4de4;
+  --joy-blue: #1b4de4;
+  --joy-yellow: #c7f04b;
+  --joy-teal: #0f2f7a;
+  --joy-ink: #0b1b3f;
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #0b1b3f;
+  --surface: #f2f6ff;
+  --surface-foreground: #0b1b3f;
+  --card: #ffffff;
+  --card-foreground: #0b1b3f;
+  --popover: #ffffff;
+  --popover-foreground: #0b1b3f;
+  --primary: #1b4de4;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf1ff;
+  --secondary-foreground: #0b1b3f;
+  --muted: #f4f7fd;
+  --muted-foreground: #4a5878;
+  --accent: #eef8d5;
+  --accent-foreground: #33430a;
+  --highlight: #c7f04b;
+  --highlight-foreground: #0b1b3f;
+  --success: #1f9d55;
+  --success-foreground: #ffffff;
+  --border: #dde5f5;
+  --input: #c6d3ec;
+  --ring: #1b4de4;
+  --sidebar: #f2f6ff;
+  --sidebar-foreground: #0b1b3f;
+  --sidebar-accent: #eaf1ff;
+  --sidebar-accent-foreground: #0b1b3f;
+  --sidebar-border: #dde5f5;
+  --sidebar-ring: #1b4de4;
+}
+
+.theme-b h1,
+.theme-b h2,
+.theme-b h3,
+.theme-b h4 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Square off the playful oversized corners and tilts of variant A. */
+.theme-b :where([class*="rounded-["]) {
+  border-radius: 1rem;
+}
+
+.theme-b :where(.tilt-left, .tilt-right) {
+  transform: none;
+}
+
+
+
+.dark {
+  --background: oklch(0.21 0.03 258);
+  --foreground: oklch(0.96 0.008 85);
+  --surface: oklch(0.25 0.032 258);
+  --surface-foreground: oklch(0.96 0.008 85);
+  --card: oklch(0.25 0.032 258);
+  --card-foreground: oklch(0.96 0.008 85);
+  --popover: oklch(0.25 0.032 258);
+  --popover-foreground: oklch(0.96 0.008 85);
+  --primary: oklch(0.72 0.12 250);
+  --primary-foreground: oklch(0.2 0.03 258);
+  --secondary: oklch(0.35 0.05 190);
+  --secondary-foreground: oklch(0.96 0.008 85);
+  --muted: oklch(0.3 0.03 258);
+  --muted-foreground: oklch(0.78 0.02 85);
+  --accent: oklch(0.33 0.045 190);
+  --accent-foreground: oklch(0.96 0.008 85);
+  --highlight: oklch(0.74 0.14 45);
+  --highlight-foreground: oklch(0.2 0.03 258);
+  --destructive: oklch(0.65 0.19 25);
+  --destructive-foreground: oklch(0.98 0.005 85);
+  --success: oklch(0.7 0.12 155);
+  --success-foreground: oklch(0.2 0.03 258);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 20%);
+  --ring: oklch(0.72 0.12 250);
+  --sidebar: oklch(0.25 0.032 258);
+  --sidebar-foreground: oklch(0.96 0.008 85);
+  --sidebar-primary: oklch(0.72 0.12 250);
+  --sidebar-primary-foreground: oklch(0.2 0.03 258);
+  --sidebar-accent: oklch(0.33 0.045 190);
+  --sidebar-accent-foreground: oklch(0.96 0.008 85);
+  --sidebar-border: oklch(1 0 0 / 14%);
+  --sidebar-ring: oklch(0.72 0.12 250);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+}
+
+@utility skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.5rem 0;
+
+  &:focus {
+    left: 0;
+  }
+}
+
+
+@utility tilt-left {
+  transform: rotate(-1.5deg);
+}
+
+@utility tilt-right {
+  transform: rotate(1.5deg);
+}
+
+@utility float-badge {
+  animation: ams-float 6s ease-in-out infinite;
+}
+
+@utility float-badge-slow {
+  animation: ams-float 8.5s ease-in-out infinite;
+}
+
+@keyframes ams-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes ams-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: ams-marquee 45s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+
+.script-note {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+}
