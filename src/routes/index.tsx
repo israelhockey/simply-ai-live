@@ -1,267 +1,212 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { listClasses, listTestimonials } from "@/lib/public-data.functions";
-import { ClassCard } from "@/components/site/ClassCard";
-import { HeroA } from "@/components/site/HeroA";
-import { StarterKitForm } from "@/components/site/StarterKitForm";
-import { ToolStrip } from "@/components/site/ToolBadges";
-import { Reassurance } from "@/components/site/Reassurance";
-import { useTimezone } from "@/hooks/use-timezone";
-import { useLockVariant } from "@/lib/variant";
+import { SERVICES, PROCESS, GENERAL_FAQS, SITE_URL } from "@/lib/content/agency";
+import { CallCta, FaqList, JsonLd, Kicker, PrimaryButton, TechPage } from "@/components/site/tech";
 
-
-const classesQuery = queryOptions({
-  queryKey: ["classes"],
-  queryFn: async () => (await listClasses()) ?? [],
-  retry: 2,
-});
-const testimonialsQuery = queryOptions({
-  queryKey: ["testimonials"],
-  // A hiccup fetching optional testimonials must never blank the home page.
-  queryFn: async () => {
-    try {
-      return (await listTestimonials()) ?? [];
-    } catch {
-      return [];
-    }
-  },
-  retry: 2,
-});
+const TITLE = "Simply AI Live — AI Implementation & Lead Generation Agency";
+const DESCRIPTION =
+  "Boutique AI agency for small businesses. AI consulting and implementation, Facebook ads lead generation, SEO, websites and custom AI tools. Book a free call.";
 
 export const Route = createFileRoute("/")({
-  loader: async ({ context }) => {
-    await Promise.all([
-      context.queryClient.ensureQueryData(classesQuery),
-      context.queryClient.ensureQueryData(testimonialsQuery),
-    ]);
-  },
   head: () => ({
     meta: [
-      { property: "og:url", content: "https://simplyailive.com" },
-      { property: "og:image", content: "https://simplyailive.com/og-image.png" },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { name: "twitter:image", content: "https://simplyailive.com/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:type", content: "website" },
-      { title: "Simply AI Live — Friendly Live AI Classes for Adults" },
-      {
-        name: "description",
-        content:
-          "Learn to use AI with confidence. Small, live, jargon-free classes for adults and small businesses — start with a free introduction.",
-      },
-      { property: "og:title", content: "Simply AI Live — Friendly Live AI Classes for Adults" },
-      {
-        property: "og:description",
-        content: "Small, live, jargon-free AI classes. Start with a free introduction.",
-      },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
-    links: [{ rel: "canonical", href: "https://simplyailive.com" }],
+    links: [{ rel: "canonical", href: SITE_URL }],
   }),
   component: Home,
 });
 
-const STEPS = [
+const LOG = [
+  { t: "21:47", src: "fb_ads", color: "text-tech-blue", msg: "new lead → “Roof repair quote?”" },
   {
-    n: "01",
-    title: "Pick your class",
-    text: "Find a live session that fits your week and your comfort level.",
-    tile: "bg-joy-teal text-primary-foreground md:col-span-2 tilt-left",
+    t: "21:47",
+    src: "ai_agent",
+    color: "text-tech-lime",
+    msg: "replied by text, asked 3 questions",
   },
   {
-    n: "02",
-    title: "Join live",
-    text: "Real teachers who explain things clearly and answer every question.",
-    tile: "bg-joy-pink text-primary-foreground tilt-right",
+    t: "21:49",
+    src: "ai_agent",
+    color: "text-tech-lime",
+    msg: "qualified · budget + address captured",
+  },
+  { t: "21:50", src: "calendar", color: "text-tech-amber", msg: "booked estimate · Thu 10:00" },
+  { t: "21:50", src: "crm", color: "text-tech-blue", msg: "contact saved · owner notified" },
+];
+
+const WHY = [
+  {
+    title: "One team, start to finish",
+    text: "Strategy, ads, SEO, website and AI tools under one roof — nothing falls between agencies.",
   },
   {
-    n: "03",
-    title: "Practise together",
-    text: "Try the tools yourself while someone friendly walks you through it.",
-    tile: "bg-joy-yellow text-foreground tilt-left",
+    title: "Practical AI only",
+    text: "We implement what saves money or wins customers, and test it before your customers see it.",
   },
   {
-    n: "04",
-    title: "Feel confident",
-    text: "Leave with notes, prompts and the confidence to use AI every day.",
-    tile: "bg-joy-blue text-primary-foreground md:col-span-4 tilt-right",
+    title: "You own everything",
+    text: "Your ad accounts, website, domain and data stay yours. Always.",
   },
-] as const;
+  {
+    title: "Boutique attention",
+    text: "We keep our client list small, so you work directly with the people building your systems.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: GENERAL_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 
 function Home() {
-  useLockVariant("a");
-  const { data: classes } = useSuspenseQuery(classesQuery);
-  const { data: testimonials } = useSuspenseQuery(testimonialsQuery);
-  const { timezone } = useTimezone();
-  const featured = classes.slice(0, 3);
-
-
   return (
-    <div className="overflow-hidden pb-8">
+    <TechPage>
+      <JsonLd data={faqSchema} />
+
       {/* Hero */}
-      <HeroA />
-
-      {/* Tools we teach */}
-      <section className="container-page pb-4">
-        <div className="rounded-[40px] bg-card p-6 shadow-soft">
-          <p className="text-lg font-semibold">Tools we teach</p>
-          <div className="mt-4">
-            <ToolStrip />
+      <section className="container-page flex flex-col gap-14 pb-24 pt-16 lg:flex-row lg:items-center lg:pt-24">
+        <div className="min-w-0 flex-1">
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-tech-line px-3.5 py-1.5 font-code text-xs text-tech-lime">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-tech-lime" />
+            AI implementation agency · taking new clients
+          </p>
+          <h1 className="mt-6 text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            Your business,
+            <br />
+            running on <span className="text-tech-lime">AI</span>.
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-tech-muted sm:text-xl">
+            We implement AI into your business and build the systems that bring in leads, answer
+            them instantly and cut your busywork — AI tools, Facebook ads, SEO and websites, wired
+            together.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <PrimaryButton>Book a free call</PrimaryButton>
+            <a
+              href="#process"
+              className="inline-flex items-center justify-center rounded-lg border border-tech-line px-6 py-4 text-base font-medium transition hover:border-tech-muted"
+            >
+              See how it works →
+            </a>
           </div>
         </div>
-      </section>
 
-
-      {/* Free things */}
-      <section className="container-page py-12">
-        <h2 className="text-center font-display text-5xl">START FREE, RIGHT NOW</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-xl text-muted-foreground">
-          No account, no payment, no pressure. Have a go this minute and book a class only if you
-          want more.
-        </p>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          <Link
-            to="/taster"
-            className="rounded-[40px] bg-joy-teal p-8 text-primary-foreground shadow-lift transition-transform hover:-translate-y-1"
+        <div
+          className="min-w-0 flex-1 overflow-hidden rounded-2xl border border-tech-line bg-tech-panel font-code text-[0.82rem] leading-[1.9] sm:text-sm"
+          role="img"
+          aria-label="Example: a Facebook lead is answered, qualified and booked by AI at 9:50 pm while the owner is away"
+        >
+          <div
+            aria-hidden="true"
+            className="flex items-center gap-2 border-b border-tech-line px-4 py-3 text-xs text-tech-dim"
           >
-            <h3 className="font-display text-4xl">10-MINUTE TASTER</h3>
-            <p className="mt-3 text-lg font-medium opacity-95">
-              Four steps to your first useful answer from AI. Tea optional, but recommended.
-            </p>
-            <span className="mt-5 inline-block text-lg font-bold underline decoration-2 underline-offset-4">
-              Try it now
-            </span>
-          </Link>
-          <Link
-            to="/quiz"
-            className="rounded-[40px] bg-joy-yellow p-8 text-foreground shadow-lift transition-transform hover:-translate-y-1"
-          >
-            <h3 className="font-display text-4xl">WHICH CLASS IS FOR ME?</h3>
-            <p className="mt-3 text-lg font-medium opacity-95">
-              Four friendly questions and we will point you at one class. That's it.
-            </p>
-            <span className="mt-5 inline-block text-lg font-bold underline decoration-2 underline-offset-4">
-              Take the quiz
-            </span>
-          </Link>
-          <Link
-            to="/prompts"
-            className="rounded-[40px] bg-joy-blue p-8 text-primary-foreground shadow-lift transition-transform hover:-translate-y-1"
-          >
-            <h3 className="font-display text-4xl">PROMPT LIBRARY</h3>
-            <p className="mt-3 text-lg font-medium opacity-95">
-              Copy-and-paste wording for letters, meals, customers and spotting scams.
-            </p>
-            <span className="mt-5 inline-block text-lg font-bold underline decoration-2 underline-offset-4">
-              Browse the prompts
-            </span>
-          </Link>
-        </div>
-      </section>
-
-      {/* Reassurance */}
-      <section className="container-page py-12">
-        <Reassurance />
-      </section>
-
-      {/* How it works */}
-      <section className="container-page py-12">
-        <h2 className="text-center font-display text-5xl">HOW IT WORKS</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-4">
-          {STEPS.map((step) => (
-            <article key={step.n} className={`rounded-[40px] p-8 shadow-lift ${step.tile}`}>
-              <span className="font-display text-4xl opacity-60">{step.n}</span>
-              <h3 className="mt-2 font-display text-3xl">{step.title}</h3>
-              <p className="mt-4 text-lg font-medium opacity-95">{step.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Classes */}
-      <section className="container-page py-12">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <h2 className="font-display text-5xl">MOST POPULAR CLASSES</h2>
-          <Link
-            to="/classes"
-            className="text-lg font-bold text-joy-blue underline decoration-2 underline-offset-4"
-          >
-            See all classes
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {featured.map((klass, i) => (
-            <ClassCard key={klass.id} klass={klass} timezone={timezone} accentIndex={i} />
-          ))}
-        </div>
-      </section>
-
-      {testimonials.length > 0 ? (
-        <section className="container-page py-12">
-          <h2 className="font-display text-5xl">WHAT LEARNERS SAY</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {testimonials.slice(0, 3).map((t) => (
-              <figure key={t.id} className="rounded-[32px] bg-card p-8 shadow-soft">
-                <blockquote className="text-lg text-foreground/90">“{t.quote}”</blockquote>
-                <figcaption className="mt-4 text-base font-semibold text-muted-foreground">
-                  {t.name}
-                  {t.location ? `, ${t.location}` : ""}
-                </figcaption>
-              </figure>
+            <span className="h-2.5 w-2.5 rounded-full bg-tech-line" />
+            <span className="h-2.5 w-2.5 rounded-full bg-tech-line" />
+            <span className="h-2.5 w-2.5 rounded-full bg-tech-line" />
+            <span className="ml-2">lead-engine.log</span>
+          </div>
+          <div aria-hidden="true" className="px-5 py-5">
+            {LOG.map((l, i) => (
+              <div key={i}>
+                <span className="text-tech-dim">{l.t}</span>{" "}
+                <span className={l.color}>{l.src}</span> {l.msg}
+              </div>
             ))}
-          </div>
-        </section>
-      ) : null}
-
-      {/* Tips + gift */}
-      <section className="container-page grid gap-6 py-12 lg:grid-cols-2">
-        <Link
-          to="/tips"
-          className="rounded-[48px] bg-card p-8 shadow-lift transition-transform hover:-translate-y-1 md:p-12"
-        >
-          <h2 className="font-display text-5xl leading-none">TIPS & HONEST ANSWERS</h2>
-          <p className="mt-4 text-xl text-muted-foreground">
-            Is ChatGPT safe? How do I spot an AI scam? What can it not do? Short, readable answers
-            with nothing sold to you.
-          </p>
-          <span className="mt-6 inline-block text-lg font-bold text-joy-blue underline decoration-2 underline-offset-4">
-            Read the guides
-          </span>
-        </Link>
-        <Link
-          to="/gift"
-          className="rounded-[48px] bg-joy-teal p-8 text-primary-foreground shadow-lift transition-transform hover:-translate-y-1 md:p-12"
-        >
-          <h2 className="font-display text-5xl leading-none">GIVE IT AS A GIFT</h2>
-          <p className="mt-4 text-xl font-medium opacity-95">
-            Know someone who feels left behind by all this? Gift them a class, or bring a friend
-            along to yours so neither of you walks in alone.
-          </p>
-          <span className="mt-6 inline-block text-lg font-bold underline decoration-2 underline-offset-4">
-            Gift a class
-          </span>
-        </Link>
-      </section>
-
-      {/* Free starter kit */}
-      <section className="container-page py-12">
-        <div className="relative overflow-hidden rounded-[48px] bg-joy-yellow p-8 md:p-14">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <h2 className="font-display text-5xl leading-none text-foreground sm:text-6xl">
-                GRAB YOUR FREE
-                <br />
-                STARTER KIT
-              </h2>
-              <p className="mt-5 text-xl font-medium text-foreground">
-                25 simple ChatGPT prompts, safety tips in plain English and a printable checklist —
-                enough to get going by this evening.
-              </p>
+            <div className="mt-3 text-tech-dim">
+              {"//"} owner was off the clock. the lead wasn’t lost.
             </div>
-            <StarterKitForm sourcePage="/" />
+            <div className="text-tech-lime">$ _</div>
           </div>
         </div>
       </section>
-    </div>
+
+      {/* Services */}
+      <section id="services" className="container-page pb-24">
+        <Kicker>services</Kicker>
+        <h2 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">
+          Everything a growing business needs. Built by one team.
+        </h2>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((s, i) => (
+            <Link
+              key={s.slug}
+              to="/services/$slug"
+              params={{ slug: s.slug }}
+              className="group rounded-xl border border-tech-line bg-tech-panel p-7 transition hover:border-tech-lime/60"
+            >
+              <div className="font-code text-xs text-tech-dim">
+                {String(i + 1).padStart(2, "0")} · {s.code}
+              </div>
+              <h3 className="mt-4 text-xl font-bold">{s.name}</h3>
+              <p className="mt-2.5 text-base leading-relaxed text-tech-muted">{s.short}</p>
+              <span className="mt-5 inline-block font-code text-sm text-tech-lime opacity-80 group-hover:opacity-100">
+                learn more →
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Process */}
+      <section id="process" className="scroll-mt-20 border-y border-tech-line/70 bg-tech-deep">
+        <div className="container-page py-24">
+          <Kicker>how it works</Kicker>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">
+            From first call to autopilot.
+          </h2>
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-tech-line bg-tech-line sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map((p) => (
+              <li key={p.code} className="bg-tech-deep p-7">
+                <div className="font-code text-sm text-tech-lime">{p.code}</div>
+                <h3 className="mt-3.5 text-xl font-bold">{p.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-tech-muted">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Why us */}
+      <section className="container-page py-24">
+        <Kicker>why simply ai live</Kicker>
+        <h2 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">
+          A small agency, on purpose.
+        </h2>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {WHY.map((w) => (
+            <div key={w.title} className="rounded-xl border border-tech-line p-7">
+              <h3 className="text-xl font-bold">{w.title}</h3>
+              <p className="mt-2.5 text-base leading-relaxed text-tech-muted">{w.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="container-page pb-24">
+        <Kicker>faq</Kicker>
+        <h2 className="mt-3 mb-8 text-4xl font-bold tracking-tight md:text-5xl">
+          Questions we get a lot.
+        </h2>
+        <FaqList items={GENERAL_FAQS} />
+      </section>
+
+      <CallCta />
+    </TechPage>
   );
 }

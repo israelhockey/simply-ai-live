@@ -1,83 +1,89 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/content/agency";
+import { CallCta, Kicker, TechPage } from "@/components/site/tech";
+
+const TITLE = "About Simply AI Live — Boutique AI & Growth Agency";
+const DESCRIPTION =
+  "Simply AI Live is a boutique agency helping businesses implement AI, generate leads, rank on Google and save money with websites and custom tools.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { property: "og:url", content: "https://simplyailive.com/about" },
-      { title: "About Simply AI Live — Patient AI Teaching for Adults" },
-      {
-        name: "description",
-        content:
-          "Simply AI Live teaches adults to use AI with confidence: small live classes, plain English, and plenty of time for questions.",
-      },
-      { property: "og:title", content: "About Simply AI Live" },
-      {
-        property: "og:description",
-        content: "Patient, practical AI teaching for adults and small businesses.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: `${SITE_URL}/about` },
     ],
-    links: [{ rel: "canonical", href: "https://simplyailive.com/about" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
   }),
   component: AboutPage,
 });
 
-const VALUES = [
-  { title: "Plain English", text: "No jargon, no acronyms. If a word needs explaining, we explain it." },
-  { title: "Patient pace", text: "We go slowly, repeat things, and never make anyone feel behind." },
-  { title: "Practical first", text: "Every class ends with something you can genuinely use." },
-  { title: "Honest advice", text: "We only recommend tools we use ourselves, and we say what they cost." },
+const PRINCIPLES = [
+  {
+    code: "01",
+    title: "Results over hype",
+    text: "We only build what saves you money, saves you time or brings in customers.",
+  },
+  {
+    code: "02",
+    title: "Plain language",
+    text: "No jargon. You'll always know what we're doing and why.",
+  },
+  {
+    code: "03",
+    title: "You own it",
+    text: "Your accounts, website, domain and data belong to you.",
+  },
+  {
+    code: "04",
+    title: "Small on purpose",
+    text: "We keep our client list small so every business gets real attention.",
+  },
 ];
 
 function AboutPage() {
   return (
-    <div className="container-page py-14">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-4xl font-semibold sm:text-5xl">About Simply AI Live</h1>
-        <p className="mt-4 text-xl text-muted-foreground">
-          We believe everyone deserves to understand the tools that are changing daily life — at a
-          pace that feels comfortable, in language that makes sense.
-        </p>
-      </header>
-
-      <section className="mt-10 max-w-3xl space-y-4 text-lg leading-relaxed text-foreground/90">
-        <p>
-          Simply AI Live began with a simple observation: most AI teaching is written for people who
-          already understand technology. Everyone else is left guessing.
-        </p>
-        <p>
-          Our classes are small, live and friendly. You can ask any question, as many times as you
-          need. Nothing is recorded unless we say so, and no one is ever put on the spot.
-        </p>
-        <p>
-          We teach adults who want to write better emails, plan trips, organise family photos, save
-          time in their small business, or simply understand what everyone is talking about.
-        </p>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="font-display text-3xl font-semibold">How we teach</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {VALUES.map((v) => (
-            <article key={v.title} className="rounded-3xl border border-border bg-card p-6 shadow-soft">
-              <h3 className="font-display text-xl font-semibold">{v.title}</h3>
-              <p className="mt-2 text-base text-muted-foreground">{v.text}</p>
-            </article>
-          ))}
+    <TechPage>
+      <section className="container-page pb-20 pt-16 lg:pt-24">
+        <Kicker>about</Kicker>
+        <h1 className="mt-3 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+          We help businesses put <span className="text-tech-lime">AI to work</span>.
+        </h1>
+        <div className="mt-8 grid gap-8 text-lg leading-relaxed text-tech-muted lg:grid-cols-2">
+          <p>
+            Simply AI Live started by teaching people how to use AI. Along the way we saw the same
+            thing again and again: business owners knew AI could help, but didn’t have the time to
+            figure out where — or to build it themselves.
+          </p>
+          <p>
+            So that’s what we do now. We’re a boutique agency that implements AI into your business
+            and runs the marketing that feeds it — Facebook ads, Google rankings, websites and
+            custom tools — so you get more leads, spend less time on busywork and keep more of what
+            you earn.
+          </p>
         </div>
       </section>
 
-      <section className="mt-12 rounded-3xl bg-secondary/60 p-8">
-        <h2 className="font-display text-3xl font-semibold">Ready to start?</h2>
-        <p className="mt-2 text-lg text-muted-foreground">
-          The free introduction class is the easiest first step.
-        </p>
-        <Link
-          to="/classes"
-          className="mt-5 inline-flex rounded-xl bg-primary px-6 py-4 text-lg font-semibold text-primary-foreground"
-        >
-          See the class dates
-        </Link>
+      <section className="border-y border-tech-line/70 bg-tech-deep">
+        <div className="container-page py-20">
+          <Kicker>how we work</Kicker>
+          <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-tech-line bg-tech-line sm:grid-cols-2 lg:grid-cols-4">
+            {PRINCIPLES.map((p) => (
+              <div key={p.code} className="bg-tech-deep p-7">
+                <div className="font-code text-sm text-tech-lime">{p.code}</div>
+                <h2 className="mt-3 text-xl font-bold">{p.title}</h2>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-tech-muted">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
-    </div>
+
+      <div className="pt-24">
+        <CallCta title="Let’s talk about your business." />
+      </div>
+    </TechPage>
   );
 }

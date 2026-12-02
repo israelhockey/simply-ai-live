@@ -35,6 +35,8 @@ import { Route as BookSessionIdRouteImport } from './routes/book.$sessionId'
 import { Route as ClassesIndexRouteImport } from './routes/classes.index'
 import { Route as ClassesSlugRouteImport } from './routes/classes.$slug'
 import { Route as ConfirmationReferenceRouteImport } from './routes/confirmation.$reference'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as TipsIndexRouteImport } from './routes/tips.index'
 import { Route as TipsSlugRouteImport } from './routes/tips.$slug'
 import { Route as ApiPublicTRouteImport } from './routes/api/public/t'
@@ -168,6 +170,16 @@ const ConfirmationReferenceRoute = ConfirmationReferenceRouteImport.update({
   path: '/confirmation/$reference',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TipsIndexRoute = TipsIndexRouteImport.update({
   id: '/tips/',
   path: '/tips/',
@@ -209,8 +221,10 @@ export interface FileRoutesByFullPath {
   '/book/$sessionId': typeof BookSessionIdRoute
   '/classes/$slug': typeof ClassesSlugRoute
   '/confirmation/$reference': typeof ConfirmationReferenceRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/tips/$slug': typeof TipsSlugRoute
   '/classes/': typeof ClassesIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/tips/': typeof TipsIndexRoute
   '/api/public/t': typeof ApiPublicTRoute
 }
@@ -239,8 +253,10 @@ export interface FileRoutesByTo {
   '/book/$sessionId': typeof BookSessionIdRoute
   '/classes/$slug': typeof ClassesSlugRoute
   '/confirmation/$reference': typeof ConfirmationReferenceRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/tips/$slug': typeof TipsSlugRoute
   '/classes': typeof ClassesIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/tips': typeof TipsIndexRoute
   '/api/public/t': typeof ApiPublicTRoute
 }
@@ -271,8 +287,10 @@ export interface FileRoutesById {
   '/book/$sessionId': typeof BookSessionIdRoute
   '/classes/$slug': typeof ClassesSlugRoute
   '/confirmation/$reference': typeof ConfirmationReferenceRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/tips/$slug': typeof TipsSlugRoute
   '/classes/': typeof ClassesIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/tips/': typeof TipsIndexRoute
   '/api/public/t': typeof ApiPublicTRoute
 }
@@ -303,8 +321,10 @@ export interface FileRouteTypes {
     | '/book/$sessionId'
     | '/classes/$slug'
     | '/confirmation/$reference'
+    | '/services/$slug'
     | '/tips/$slug'
     | '/classes/'
+    | '/services/'
     | '/tips/'
     | '/api/public/t'
   fileRoutesByTo: FileRoutesByTo
@@ -333,8 +353,10 @@ export interface FileRouteTypes {
     | '/book/$sessionId'
     | '/classes/$slug'
     | '/confirmation/$reference'
+    | '/services/$slug'
     | '/tips/$slug'
     | '/classes'
+    | '/services'
     | '/tips'
     | '/api/public/t'
   id:
@@ -364,8 +386,10 @@ export interface FileRouteTypes {
     | '/book/$sessionId'
     | '/classes/$slug'
     | '/confirmation/$reference'
+    | '/services/$slug'
     | '/tips/$slug'
     | '/classes/'
+    | '/services/'
     | '/tips/'
     | '/api/public/t'
   fileRoutesById: FileRoutesById
@@ -395,8 +419,10 @@ export interface RootRouteChildren {
   BookSessionIdRoute: typeof BookSessionIdRoute
   ClassesSlugRoute: typeof ClassesSlugRoute
   ConfirmationReferenceRoute: typeof ConfirmationReferenceRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   TipsSlugRoute: typeof TipsSlugRoute
   ClassesIndexRoute: typeof ClassesIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   TipsIndexRoute: typeof TipsIndexRoute
   ApiPublicTRoute: typeof ApiPublicTRoute
 }
@@ -585,6 +611,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConfirmationReferenceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tips/': {
       id: '/tips/'
       path: '/tips'
@@ -645,8 +685,10 @@ const rootRouteChildren: RootRouteChildren = {
   BookSessionIdRoute: BookSessionIdRoute,
   ClassesSlugRoute: ClassesSlugRoute,
   ConfirmationReferenceRoute: ConfirmationReferenceRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   TipsSlugRoute: TipsSlugRoute,
   ClassesIndexRoute: ClassesIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   TipsIndexRoute: TipsIndexRoute,
   ApiPublicTRoute: ApiPublicTRoute,
 }
